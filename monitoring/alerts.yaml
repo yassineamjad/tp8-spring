@@ -1,0 +1,10 @@
+groups:
+  - name: mliaedu-student
+    rules:
+      - alert: StudentApiDown
+        expr: up{job="mliaedu-student-api"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: Le collecteur ne peut plus joindre l’API.
